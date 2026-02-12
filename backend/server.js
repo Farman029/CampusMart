@@ -79,7 +79,7 @@ if (process.env.NODE_ENV === "production") {
   app.use(express.static(path.join(__dirname1, "/frontend/dist")));
 
   // B. Serve index.html for any unknown routes (React Router fix)
-  app.get("*", (req, res) => {
+app.get(/(.*)/, (req, res) => {
     res.sendFile(path.resolve(__dirname1, "frontend", "dist", "index.html"));
   });
 } else {
